@@ -9,3 +9,6 @@ build
 
 # Large video assets (>100MB GitHub limit)
 public/videos/*.webm
+
+# Platform-specific lockfile (let Vercel resolve Linux x64 SWC binaries)
+package-lock.json
