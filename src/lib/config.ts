@@ -26,10 +26,10 @@ export const defaultConfig: BusinessConfig = {
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || OFFICIAL_ADDRESS,
   googleMapsDirectionsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ||
-    "https://www.google.com/maps/dir/?api=1&destination=25.02391577782236,85.41540737539792",
+    "https://www.google.com/maps/dir/?api=1&destination=25.0260774,85.4180392",
   googleMapsEmbedUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL ||
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.299274920351!2d85.41540737539792!3d25.02391577782236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f2eff52378610f%3A0xf07a6fd6d337966e!2sSonu%20Raj%20Tour%20%26%20Travels!5e0!3m2!1sen!2sin!4v1797586803950!5m2!1sen!2sin",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3634.0649526412385!2d85.4180392!3d25.0260774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f2eff5239d2a17%3A0xe4620df965763243!2sMaa%20Laxmi%20Mobile%20Centre!5e1!3m2!1sen!2sin!4v1797586464789!5m2!1sen!2sin",
   appUrl: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   defaultTokenPercentage: 20, // 20% token deposit upon quotation approval
 };
