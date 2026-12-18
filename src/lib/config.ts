@@ -47,5 +47,5 @@ export function getGoogleMapsDirectionsUrl(destinationAddress = defaultConfig.ad
   if (process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL) {
     return process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL;
   }
-  return "https://www.google.com/maps/dir/?api=1&destination=25.02620107568841,85.4174316913603";
+  return "https://www.google.com/maps/dir/?api=1&destination=25.0260774,85.4180392";
 }
