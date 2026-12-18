@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+build
+.env
+.env.local
+*.tsbuildinfo
+.DS_Store
+
+# Large video assets (>100MB GitHub limit)
+public/videos/*.webm

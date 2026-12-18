@@ -1,0 +1,269 @@
+// PostgreSQL version for production deployment (Neon / Supabase / AWS RDS)
+// To deploy on PostgreSQL: use this schema or set provider = "postgresql" in schema.prisma.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("ADMIN") // ADMIN, MANAGER
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([role])
+}
+
+model Customer {
+  id        String    @id @default(cuid())
+  name      String
+  phone     String    @unique
+  email     String?
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([phone])
+  @@index([email])
+}
+
+model VehicleCategory {
+  id              String                       @id @default(cuid())
+  slug            String                       @unique
+  name            String
+  tagline         String
+  description     String
+  seatingCapacity Int
+  luggageCapacity Int                          @default(2)
+  acAvailable     Boolean                      @default(true)
+  features        String                       // Comma-separated or JSON string
+  imageUrl        String
+  isIllustrative  Boolean                      @default(true)
+  sortOrder       Int                          @default(0)
+  isActive        Boolean                      @default(true)
+  vehicles        Vehicle[]
+  requirements    BookingVehicleRequirement[]
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @updatedAt
+
+  @@index([slug])
+  @@index([isActive, sortOrder])
+}
+
+model Vehicle {
+  id                 String                     @id @default(cuid())
+  registrationNumber String                     @unique
+  name               String
+  categoryId         String
+  category           VehicleCategory            @relation(fields: [categoryId], references: [id])
+  modelYear          Int?
+  seatingCapacity    Int
+  luggageCapacity    Int                        @default(3)
+  acAvailable        Boolean                    @default(true)
+  fuelType           String?                    @default("Diesel")
+  status             String                     @default("AVAILABLE") // AVAILABLE, IN_SERVICE, MAINTENANCE, INACTIVE
+  ownershipType      String                     @default("COMPANY") // COMPANY, ATTACHED_THIRD_PARTY
+  ownerName          String?
+  ownerPhone         String?
+  imageUrl           String?
+  isActive           Boolean                    @default(true)
+  notes              String?
+  assignments        BookingVehicleAssignment[]
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([ownershipType])
+  @@index([isActive])
+}
+
+model Driver {
+  id                String                     @id @default(cuid())
+  name              String
+  phone             String
+  alternatePhone    String?
+  licenseNumber     String                     @unique
+  licenseExpiryDate DateTime?
+  experienceYears   Int                        @default(5)
+  status            String                     @default("AVAILABLE") // AVAILABLE, ON_TRIP, OFF_DUTY, INACTIVE
+  isActive          Boolean                    @default(true)
+  notes             String?
+  assignments       BookingVehicleAssignment[]
+  createdAt         DateTime                   @default(now())
+  updatedAt         DateTime                   @updatedAt
+
+  @@index([phone])
+  @@index([status])
+  @@index([isActive])
+}
+
+model Booking {
+  id                  String                       @id @default(cuid())
+  reference           String                       @unique // e.g. TT-2026-4821
+  customerId          String
+  customer            Customer                     @relation(fields: [customerId], references: [id])
+  serviceType         String                       // airport, railway, local, outstation, wedding_event, corporate_bulk
+  tripType            String                       // one_way, round_trip, local_hourly, multi_day
+  pickupLocation      String
+  dropLocation        String?
+  pickupDateTime      DateTime
+  returnDateTime      DateTime?
+  durationDays        Int                          @default(1)
+  passengerCount      Int                          @default(1)
+  totalVehicles       Int                          @default(1)
+  specialRequests     String?
+  duplicateHash       String?                      // Used to deduplicate rapid multiple submissions
+  status              String                       @default("PENDING_REVIEW")
+  internalNotes       String?
+  quotation           Quotation?
+  payments            Payment[]
+  vehicleRequirements BookingVehicleRequirement[]
+  vehicleAssignments  BookingVehicleAssignment[]
+  auditLogs           AuditLog[]
+  notifications       Notification[]
+  createdAt           DateTime                     @default(now())
+  updatedAt           DateTime                     @updatedAt
+
+  @@index([status])
+  @@index([pickupDateTime])
+  @@index([customerId])
+  @@index([createdAt])
+  @@index([duplicateHash])
+}
+
+model BookingVehicleRequirement {
+  id         String          @id @default(cuid())
+  bookingId  String
+  booking    Booking         @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   VehicleCategory @relation(fields: [categoryId], references: [id])
+  quantity   Int             @default(1)
+  notes      String?
+
+  @@index([bookingId])
+  @@index([categoryId])
+}
+
+model BookingVehicleAssignment {
+  id         String   @id @default(cuid())
+  bookingId  String
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  vehicleId  String
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id])
+  driverId   String?
+  driver     Driver?  @relation(fields: [driverId], references: [id])
+  assignedAt DateTime @default(now())
+  notes      String?
+
+  @@index([bookingId])
+  @@index([vehicleId])
+  @@index([driverId])
+}
+
+model Quotation {
+  id                  String    @id @default(cuid())
+  bookingId           String    @unique
+  booking             Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  baseFare            Float
+  minKm               Float     @default(0)
+  perKmRate           Float     @default(0)
+  estimatedKm         Float     @default(0)
+  driverAllowance     Float     @default(0)
+  tollAndTaxes        Float     @default(0)
+  parkingCharges      Float     @default(0)
+  nightCharges        Float     @default(0)
+  waitingCharges      Float     @default(0)
+  extraStopsCharges   Float     @default(0)
+  extraCharges        Float     @default(0)
+  discount            Float     @default(0)
+  totalAmount         Float
+  tokenAmountRequired Float
+  paymentDeadline     DateTime?
+  validityHours       Int       @default(24)
+  termsAndConditions  String?
+  status              String    @default("DRAFT") // DRAFT, SENT, ACCEPTED, EXPIRED, SUPERSEDED
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([status])
+}
+
+model Payment {
+  id                String    @id @default(cuid())
+  bookingId         String
+  booking           Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  amount            Float
+  currency          String    @default("INR")
+  gateway           String    @default("RAZORPAY") // RAZORPAY, OFFLINE_CASH, OFFLINE_BANK, OFFLINE_UPI
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+  idempotencyKey    String?   @unique
+  webhookEventId    String?   @unique
+  refundAmount      Float     @default(0)
+  refundReason      String?
+  refundedAt        DateTime?
+  status            String    @default("PENDING") // PENDING, SUCCESS, FAILED, REFUNDED
+  offlineReference  String?
+  verifiedAt        DateTime?
+  notes             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@index([bookingId])
+  @@index([razorpayOrderId])
+  @@index([razorpayPaymentId])
+  @@index([status])
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  bookingId   String?
+  booking     Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  channel     String   // WHATSAPP, EMAIL, SMS
+  recipient   String
+  subject     String?
+  content     String
+  status      String   @default("LOGGED") // LOGGED, SENT, FAILED
+  providerRef String?
+  createdAt   DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([channel])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  entityType  String   // BOOKING, QUOTATION, PAYMENT, FLEET
+  entityId    String
+  action      String   // CREATED, STATUS_CHANGED, QUOTED, ALLOCATED, PAYMENT_VERIFIED
+  bookingId   String?
+  booking     Booking? @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  performedBy String   // SYSTEM, CUSTOMER, or Admin Email
+  details     String   // JSON string
+  createdAt   DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([entityType, entityId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model BusinessSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
