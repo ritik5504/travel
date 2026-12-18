@@ -75,7 +75,7 @@ const benefits = [
   {
     icon: Headphones,
     title: "Direct WhatsApp & Phone Support",
-    text: "Personal attention from our Rajgir travel desk (+91 9905870990) to adjust routes, timing, and vehicle models.",
+    text: "Personal attention from our Rajgir travel desk (+91 7979053656) to adjust routes, timing, and vehicle models.",
   },
 ];
 
@@ -86,7 +86,7 @@ const faqs = [
   },
   {
     q: "What is the official WhatsApp number for enquiries?",
-    a: "Our official WhatsApp number is +91 9905870990. Please note that when you click our WhatsApp links, a pre-filled message opens and you must press Send in WhatsApp to deliver your enquiry to our team.",
+    a: "Our official WhatsApp number is +91 7979053656. Please note that when you click our WhatsApp links, a pre-filled message opens and you must press Send in WhatsApp to deliver your enquiry to our team.",
   },
   {
     q: "Is a driver included with every vehicle?",
@@ -251,7 +251,7 @@ export default async function HomePage() {
                       rel="noopener noreferrer"
                       className="text-base font-bold text-[#25D366] hover:underline"
                     >
-                      +91 9905870990
+                      +91 7979053656
                     </a>
                     <span className="block text-[10px] text-white/50 mt-0.5">
                       (Press Send in WhatsApp after clicking)
@@ -296,7 +296,7 @@ export default async function HomePage() {
                 Sonu Raj Tour and Travels &bull; Bus Stand, Rajgir, Nalanda, Bihar, India
               </p>
               <p className="text-xs text-white/70">
-                Official WhatsApp Enquiry: <strong className="text-gold font-mono">+91 9905870990</strong>
+                Official WhatsApp Enquiry: <strong className="text-gold font-mono">+91 7979053656</strong>
               </p>
             </div>
           </div>
@@ -660,7 +660,7 @@ export default async function HomePage() {
               <p className="text-sm font-bold text-white">Sonu Raj Tour and Travels</p>
               <p className="text-xs text-white/70">Bus Stand, Rajgir, Nalanda, Bihar, India</p>
               <p className="text-xs text-white/70">
-                WhatsApp / Call: <strong className="text-gold font-mono">+91 9905870990</strong>
+                WhatsApp / Call: <strong className="text-gold font-mono">+91 7979053656</strong>
               </p>
 
               <div className="pt-2 flex flex-wrap gap-2">

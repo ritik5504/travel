@@ -583,7 +583,7 @@ function StatusTrackerContent() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white shadow hover:opacity-95"
                   >
-                    <MessageCircle size={15} /> Inquire on WhatsApp (+91 9905870990)
+                    <MessageCircle size={15} /> Inquire on WhatsApp (+91 7979053656)
                   </a>
                   <span className="text-[10px] text-slate-400">
                     (Press Send in WhatsApp to deliver your inquiry to our Rajgir desk)

@@ -256,7 +256,7 @@ export default function BookingForm({
           <div>
             <strong className="block font-bold">Important step for WhatsApp enquiries:</strong>
             <span>
-              Clicking below opens WhatsApp with your trip details pre-filled. You must press <strong>Send</strong> in WhatsApp to submit your message directly to Sonu Raj Tour and Travels (+91 9905870990).
+              Clicking below opens WhatsApp with your trip details pre-filled. You must press <strong>Send</strong> in WhatsApp to submit your message directly to Sonu Raj Tour and Travels (+91 7979053656).
             </span>
           </div>
         </div>

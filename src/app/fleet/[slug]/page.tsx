@@ -147,7 +147,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
               <div>
                 <h4 className="text-sm font-bold text-ink">Sonu Raj Tour and Travels Chauffeur Guarantee</h4>
                 <p className="mt-1 text-xs leading-5 text-slate-500">
-                  Operated from our hub at Bus Stand, Rajgir, Nalanda, Bihar. Uniformed, courteous chauffeurs trained in highway defensive driving, scenic mountain roads, and Buddhist pilgrimage route knowledge. For quick enquiries, WhatsApp us directly at <strong>+91 9905870990</strong>.
+                  Operated from our hub at Bus Stand, Rajgir, Nalanda, Bihar. Uniformed, courteous chauffeurs trained in highway defensive driving, scenic mountain roads, and Buddhist pilgrimage route knowledge. For quick enquiries, WhatsApp us directly at <strong>+91 7979053656</strong>.
                 </p>
               </div>
             </div>

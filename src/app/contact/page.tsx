@@ -79,13 +79,13 @@ export default function ContactPage() {
                 <p className="flex items-center gap-2">
                   <MessageCircle size={18} className="text-[#25D366] shrink-0" />
                   <span>
-                    <strong>WhatsApp / Enquiry:</strong> +91 9905870990
+                    <strong>WhatsApp / Enquiry:</strong> +91 7979053656
                   </span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Phone size={18} className="text-gold shrink-0" />
                   <span>
-                    <strong>Phone Call:</strong> +91 9905870990
+                    <strong>Phone Call:</strong> +91 7979053656
                   </span>
                 </p>
               </div>
@@ -179,7 +179,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="text-base font-bold text-[#25D366] hover:underline"
                     >
-                      +91 9905870990
+                      +91 7979053656
                     </a>
                     <p className="text-[11px] text-slate-500 mt-0.5">
                       Chat directly with our Rajgir operations team. (Press Send in WhatsApp to deliver).
@@ -197,7 +197,7 @@ export default function ContactPage() {
                       href={`tel:${defaultConfig.phone.replace(/\s+/g, "")}`}
                       className="text-sm font-bold text-ink hover:text-gold transition"
                     >
-                      +91 9905870990
+                      +91 7979053656
                     </a>
                     <p className="text-[11px] text-slate-500 mt-0.5">Direct phone call for booking enquiries and dispatch updates.</p>
                   </div>
@@ -256,7 +256,7 @@ export default function ContactPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-white shadow"
                   >
-                    <MessageCircle size={14} /> Also Message on WhatsApp (+91 9905870990)
+                    <MessageCircle size={14} /> Also Message on WhatsApp (+91 7979053656)
                   </a>
                 </div>
               </div>

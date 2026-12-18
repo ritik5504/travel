@@ -100,7 +100,7 @@ export default async function BookingPage(props: PageProps) {
                 <div className="space-y-1.5 text-xs text-white/80 border-b border-white/10 pb-3 mb-4">
                   <p className="font-bold text-white">Sonu Raj Tour and Travels</p>
                   <p className="text-[11px] text-white/70">Bus Stand, Rajgir, Nalanda, Bihar, India</p>
-                  <p className="text-[11px] text-gold font-mono">WhatsApp: +91 9905870990</p>
+                  <p className="text-[11px] text-gold font-mono">WhatsApp: +91 7979053656</p>
                 </div>
 
                 If you have complex multi-city schedules, Buddhist circuit tours, or wedding fleet questions, reach out directly:
@@ -113,7 +113,7 @@ export default async function BookingPage(props: PageProps) {
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-white hover:opacity-90 transition shadow-sm"
                 >
-                  <MessageCircle size={15} /> WhatsApp: +91 9905870990
+                  <MessageCircle size={15} /> WhatsApp: +91 7979053656
                 </a>
                 {defaultConfig.phone && (
                   <a

@@ -259,7 +259,7 @@ export async function GET(req: NextRequest) {
   <div class="terms">
     <strong>Terms & Operating Policies:</strong>
     <p>${q.termsAndConditions || "All vehicles are commercial permit vehicles with comprehensive passenger insurance. Token advance confirms vehicle and driver allocation. Balance is payable directly to operations upon trip completion. Driver accommodation & parking at outstation destinations are coordinated as per approved itinerary."}</p>
-    <p>Sonu Raj Tour and Travels • Bus Stand, Rajgir, Nalanda, Bihar • WhatsApp: +91 9905870990</p>
+    <p>Sonu Raj Tour and Travels • Bus Stand, Rajgir, Nalanda, Bihar • WhatsApp: +91 7979053656</p>
   </div>
 </body>
 </html>`;

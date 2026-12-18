@@ -53,7 +53,7 @@ const jsonLd = {
   "@type": "TravelAgency",
   "name": defaultConfig.name,
   "description": "Chauffeur-driven transportation services for tours, weddings, corporate events, airport transfers, and outstation trips.",
-  "telephone": "+919905870990",
+  "telephone": "+917979053656",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Bus Stand",
