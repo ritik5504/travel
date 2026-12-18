@@ -17,8 +17,8 @@ const OFFICIAL_ADDRESS = "Bus Stand, Rajgir, Nalanda, Bihar, India";
 export const defaultConfig: BusinessConfig = {
   name: process.env.NEXT_PUBLIC_BUSINESS_NAME || "Sonu Raj Tour and Travels",
   tagline: process.env.NEXT_PUBLIC_BUSINESS_TAGLINE || "Chauffeur-Driven Cars, Tempo Travellers & Event Travel",
-  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+91 9905870990",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919905870990",
+  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+91 9939541964",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917979053656",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "contact@sonurajtravels.com",
   serviceAreas:
     process.env.NEXT_PUBLIC_SERVICE_AREAS ||

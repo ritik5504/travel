@@ -151,15 +151,18 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     className="hover:text-gold font-bold text-[#25D366]"
                   >
-                    +91 9905870990
+                    +91 9939541964 / +91 7979053656
                   </a>
+                  <p className="mt-1 text-xs text-gold/90 font-medium">
+                    आप डायरेक्ट बुकिंग के लिए इस नंबर पर संपर्क करें: 9939541964 / 7979053656
+                  </p>
                 </div>
               </li>
 
               <li className="flex items-center gap-2.5">
                 <Phone size={14} className="text-gold shrink-0" />
                 <a href={`tel:${defaultConfig.phone.replace(/\s+/g, "")}`} className="hover:text-gold font-medium">
-                  +91 9905870990
+                  +91 7979053656
                 </a>
               </li>
 

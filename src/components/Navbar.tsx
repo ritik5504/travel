@@ -56,7 +56,7 @@ export default function Navbar() {
               className="flex items-center gap-1.5 text-[#25D366] hover:underline font-semibold"
             >
               <MessageCircle size={12} />
-              <span>WhatsApp: +91 9905870990</span>
+              <span>WhatsApp: +91 7979053656</span>
             </a>
             <span className="text-white/30">|</span>
             <Link
@@ -135,7 +135,7 @@ export default function Navbar() {
             className="hidden xl:flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-medium text-white/90 hover:border-gold hover:text-gold transition"
           >
             <Phone size={13} className="text-gold" />
-            <span>+91 9905870990</span>
+            <span>+91 9939541964</span>
           </a>
 
           <Link
@@ -187,7 +187,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-sm font-bold text-white shadow"
             >
-              <MessageCircle size={17} /> Contact on WhatsApp (+91 9905870990)
+              <MessageCircle size={17} /> Contact on WhatsApp (+91 7979053656)
             </a>
 
             <Link
@@ -202,7 +202,7 @@ export default function Navbar() {
               href={`tel:${defaultConfig.phone.replace(/\s+/g, "")}`}
               className="flex w-full items-center justify-center gap-2 rounded-full border border-white/20 py-2.5 text-xs font-medium text-white"
             >
-              <Phone size={14} className="text-gold" /> Call: +91 9905870990
+              <Phone size={14} className="text-gold" /> Call: +91 9939541964
             </a>
 
             <Link
